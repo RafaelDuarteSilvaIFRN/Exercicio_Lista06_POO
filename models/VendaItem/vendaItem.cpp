@@ -74,11 +74,17 @@ int VendaItem::getQuantidade() const{
 }
 
 string VendaItem::ToString() const{
-    return "Id: " + to_string(id) +
-            "\nId da venda: " + to_string(id_venda) +
-            "\nId do produto: " + to_string(id_produto) +
-            "\nQuantidade: " + to_string(qtd) +
-            "\nPreço: R$" + to_string(preco);
+    double subtotal = qtd * preco;
+    ostringstream vendaItemString;
+
+    vendaItemString << "Item de venda id: " << id << "\n"
+        << "Id da venda: " << id_venda << "\n"
+        << "Produto: " << id_produto << "\n"
+        << "Quantidade " << qtd << "\n"
+        << "Preço unitario: R$" << fixed << std::setprecision(2) << preco << "\n"
+        << "Subtotal: R$ " << fixed << std::setprecision(2) << subtotal << "\n";
+        
+    return vendaItemString.str();
 }
 
 json VendaItem::to_json() const {

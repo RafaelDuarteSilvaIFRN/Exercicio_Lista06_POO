@@ -1,5 +1,6 @@
 #include "serviceVendaItem.hpp"
 #include "../../models/VendaItem/vendaItem.hpp"
+#include "../ServiceProduto/serviceProduto.hpp"
 #include <stdexcept>
 
 VendaItemDAO ServiceVendaItem::vendaItemDAO;
@@ -19,27 +20,30 @@ void ServiceVendaItem::vendaItem_inserir(int id, int id_venda, int id_produto, i
     vendaDAO.Listar_Id(id_venda);
    
     produtoDAO.Abrir();
-    produtoDAO.Listar_Id(id_produto);
+    Produto p = produtoDAO.Listar_Id(id_produto);
 
-    vendaItemdao.Abrir();
-    VendaItem v(id);
+    if(qtd > p.getEstoque()){
+       throw invalid_argument("Estoque insuficiente!"); 
+    }
+
+    vendaItemDAO.Abrir();
+    VendaItem v(id, qtd, p.getPreco());
     
     v.setIdVenda(id_venda);
     v.setIdProduto(id_produto);
-    v.setQuantidade(qtd);
 
-    vendaItemdao.Inserir(v);
-    vendaItemdao.Salvar();
+    vendaItemDAO.Inserir(v);
+    vendaItemDAO.Salvar();
 }
 
-vector<VendaItem> ServiceVendaItem::vendaItem_Listar() {
-    vendaItemdao.Abrir();
-    return vendaItemdao.Listar();
+vector<VendaItem> ServiceVendaItem::vendaItem_listar() {
+    vendaItemDAO.Abrir();
+    return vendaItemDAO.Listar();
 }
 
-Venda ServiceVendaItem::vendaItem_listar_id(int id) {
-    vendaItemdao.Abrir();
-    return vendaItemdao.Listar_Id(id);
+VendaItem ServiceVendaItem::vendaItem_listar_id(int id) {
+    vendaItemDAO.Abrir();
+    return vendaItemDAO.Listar_Id(id);
 }
 
 void ServiceVendaItem::vendaItem_atualizar(int id, int id_venda, int id_produto, int qtd) {
@@ -52,20 +56,25 @@ void ServiceVendaItem::vendaItem_atualizar(int id, int id_venda, int id_produto,
         throw invalid_argument("Produto vazio!\n");
     }
 
-    vendaItemdao.Abrir();
-    VendaItem v = vendaItemdao.Listar_Id(id);
+    vendaItemDAO.Abrir();
+    VendaItem v = vendaItemDAO.Listar_Id(id);
     v.setIdProduto(id_produto);
     v.setIdVenda(id_venda);
-    v.setTotal(total);
     v.setQuantidade(qtd);
 
-    vendaItemdao.Atualizar(v);
-    vendaItemdao.Salvar();
+    Produto p = ServiceProduto::produto_listar_id(id_produto);
+
+    if(qtd > p.getEstoque()){
+       throw invalid_argument("Estoque insuficiente!\n"); 
+    }
+
+    vendaItemDAO.Atualizar(v);
+    vendaItemDAO.Salvar();
 }
 
 void ServiceVendaItem::vendaItem_excluir(int id) {
-    vendaItemdao.Abrir();
-    VendaItem v = vendaItemdao.Listar_Id(id);
-    vendaItemdao.Excluir(v.getId());
-    vendaItemdao.Salvar();
+    vendaItemDAO.Abrir();
+    VendaItem v = vendaItemDAO.Listar_Id(id);
+    vendaItemDAO.Excluir(v.getId());
+    vendaItemDAO.Salvar();
 }

@@ -1,6 +1,9 @@
 #include "MenuVendaItem.hpp"
 #include "../../models/Venda/Venda.hpp"
 #include "../../models/Produto/produto.hpp"
+
+#include "../../service/ServiceProduto/serviceProduto.hpp"
+#include "../../service/ServiceVenda/serviceVenda.hpp"
 #include <iomanip>
 using namespace std;
 
@@ -19,10 +22,6 @@ int MenuVendaItem::menuVendaItemOpções(){
     cin >> opcao;
 
     return opcao;
-}
-
-void MenuVendaItem::abrirArquivo(){
-     vendaItemDAO.Abrir();
 }
 
 void MenuVendaItem::vendaItem_Inserir(){
@@ -46,22 +45,7 @@ void MenuVendaItem::vendaItem_Inserir(){
 
     try{
 
-        vendaDAO.Abrir();
-        vendaDAO.Listar_Id(id_venda);
-
-        produtoDAO.Abrir();
-        Produto p = produtoDAO.Listar_Id(id_produto);
-
-        if(qtd > p.getEstoque()){
-           throw invalid_argument("Estoque insuficiente!"); 
-        }
-
-        VendaItem item(id, qtd, p.getPreco());
-        item.setIdVenda(id_venda);
-        item.setIdProduto(id_produto);
-        
-        vendaItemDAO.Inserir(item);
-        vendaItemDAO.Salvar();
+        ServiceVendaItem::vendaItem_inserir(id, id_venda, id_produto, qtd);
 
         cout << "Item de venda cadastrado com sucesso!\n";
     } catch(const exception& e){
@@ -70,34 +54,27 @@ void MenuVendaItem::vendaItem_Inserir(){
 }
 
 void MenuVendaItem::vendaItem_Listar(){
-       vector<VendaItem> item_vendas = vendaItemDAO.Listar();
-       produtoDAO.Abrir(); 
-       if(item_vendas.empty()){
-           cout << "Nenhum item de venda cadastrado!\n";
-           return;
-        }   
+    try{
+            vector<VendaItem> item_vendas = ServiceVendaItem::vendaItem_listar();
         
-        for(const VendaItem& item: item_vendas){
-        string descricaoProd = "Produto não encontrado!";
+            if(item_vendas.empty()){
+            cout << "Nenhum item de venda cadastrado!\n";
+            return;
+            }   
+            
+            for(const VendaItem& item: item_vendas){
+                cout << item.ToString();
 
-        try{
+                try{
+                    Produto p = ServiceProduto::produto_listar_id(item.getIdProduto());
+                    cout << "Produto: " << p.getDescricao();
 
-            Produto p = produtoDAO.Listar_Id(item.getIdProduto());
-            descricaoProd = p.getDescricao();
-
-        } catch(const exception& e){
-           cout << "Aviso: " << e.what() << endl;
+                } catch(const exception& e){
+                    cout << "Produto: Não encontrado!\n";
+                }
         }
-
-        double subtotal = item.getQuantidade() * item.getPreco();
-        
-        cout << "\nitem de Venda id: " << item.getId() << "\n";
-        cout << "Venda Id: " << item.getIdVenda() << "\n";
-        cout << "Produto: " << descricaoProd << " (ID: " << item.getIdProduto() << ")\n";
-        cout << "Quantidade: " << item.getQuantidade() << "\n";
-        cout << "Preço unitario: R$ " << fixed << std::setprecision(2) << item.getPreco() << "\n";
-        cout << "Subtotal: R$ " << fixed << std::setprecision(2) << subtotal << "\n";
-    
+    } catch(const exception& e){
+        cout << "Erro ao listar itens de venda: " << e.what() << endl;
     }
 }
 
@@ -108,8 +85,7 @@ void MenuVendaItem::vendaItem_ListarId(){
     cin >> id;
 
     try{
-        vendaItemDAO.Abrir();
-        VendaItem item = vendaItemDAO.Listar_Id(id);
+        VendaItem item = ServiceVendaItem::vendaItem_listar_id(id);
         
         cout << "\nItem de venda encontrado!\n";
         cout << item.ToString() << "\n";
@@ -126,52 +102,36 @@ void MenuVendaItem::vendaItem_Atualizar(){
     cin.ignore();
 
     try{
-        vendaItemDAO.Abrir();
-        VendaItem item = vendaItemDAO.Listar_Id(id);
+        VendaItem item = ServiceVendaItem::vendaItem_listar_id(id);
+        id_venda = item.getIdVenda();
+        id_produto = item.getIdProduto();
+        qtd = item.getQuantidade();
 
         cout << "Selecione qual item vc deseja atualizar:\n";
         cout << "[1] id da venda  [2] id do produto  [3] Quantidade\n";
         cin >> escolher_item;
+        cin.ignore();
+
         switch(escolher_item){
 
             case 1 : {
                     cout << "\nInforme o novo valor de id da venda que vc deseja atualizar: ";
                     cin >> id_venda;
-                    vendaDAO.Abrir();
-                    vendaDAO.Listar_Id(id_venda);
-                    item.setIdVenda(id_venda);
+                    cin.ignore();
                     break;
             }
 
             case 2: {
                 cout << "Informe o novo valor de id do produto que vc deseja atualizar: ";
                 cin >> id_produto;
-
-                produtoDAO.Abrir();
-                Produto p = produtoDAO.Listar_Id(id_produto);
-
-                if(item.getQuantidade() > p.getEstoque()){
-                    throw invalid_argument("Estoque insuficiente!\n");
-                }
-
-                item.setIdProduto(id_produto);
-                item.setPreco(p.getPreco());
+                cin.ignore();
                 break;
             }
 
             case 3: {
                 cout << "\nInforme a nova quantidade que vc deseja atualizar: ";
                 cin >> qtd;
-
-                produtoDAO.Abrir();
-                
-                Produto p = produtoDAO.Listar_Id(item.getIdProduto());
-
-                if(qtd > p.getEstoque()){
-                    throw invalid_argument("Estoque insuficiente!\n");
-                }
-
-                item.setQuantidade(qtd);
+                cin.ignore();
                 break;
             }
 
@@ -182,8 +142,7 @@ void MenuVendaItem::vendaItem_Atualizar(){
 
         }
         
-        vendaItemDAO.Atualizar(item);
-        vendaItemDAO.Salvar();
+        ServiceVendaItem::vendaItem_atualizar(id, id_venda, id_produto, qtd);
 
         cout << "\nItem de venda atualizado com sucesso!\n";
     } catch(const exception& e){
@@ -199,11 +158,7 @@ void MenuVendaItem::vendaItem_Excluir(){
     cin.ignore();
     
     try{
-        vendaItemDAO.Abrir();
-        VendaItem obj = vendaItemDAO.Listar_Id(id);
-        vendaItemDAO.Excluir(obj.getId());
-        vendaItemDAO.Salvar();
-
+        ServiceVendaItem::vendaItem_excluir(id);
         cout << "item de Venda excluido com sucesso!\n";
     } catch(const exception& e){
         cout << "Erro ao excluir item de venda: " << e.what() << endl;

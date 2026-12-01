@@ -2,7 +2,7 @@
 #define SERVICE_CLIENTE_HPP
 
 #include "../../models/Cliente/Cliente.hpp"
-#include "../../models/ClienteDAO/ClienteDao.hpp"
+#include "../../models/ClienteDAO/ClienteDAO.hpp"
 
 using namespace std;
 

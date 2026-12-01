@@ -4,18 +4,10 @@
 #include <iostream>
 #include <string>
 
-#include "../../models/VendaItemDAO/vendaItemDAO.hpp"
-#include "../../models/VendaDAO/VendaDAO.hpp"
-#include "../../models/ProdutoDAO/produtoDAO.hpp"
+#include "../../service/ServiceVendaItem/serviceVendaItem.hpp"
 using namespace std;
 
 class MenuVendaItem{
-
-    private:
-        VendaItemDAO vendaItemDAO;
-        VendaDAO vendaDAO;
-        ProdutoDAO produtoDAO;
-
     public: 
         void abrirArquivo();
         int menuVendaItemOpções();

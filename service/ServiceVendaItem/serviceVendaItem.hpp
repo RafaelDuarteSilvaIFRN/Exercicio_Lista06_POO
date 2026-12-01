@@ -3,7 +3,7 @@
 
 #include <vector>
 #include "../../models/VendaItem/vendaItem.hpp"
-#include "../../models/VendaItemDAO/VendaItemDAO.hpp"
+#include "../../models/VendaItemDAO/vendaItemDAO.hpp"
 #include "../../models/ProdutoDAO/produtoDAO.hpp"
 #include "../../models/VendaDAO/VendaDAO.hpp"
 
