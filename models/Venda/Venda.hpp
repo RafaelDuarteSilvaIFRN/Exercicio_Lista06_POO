@@ -33,6 +33,8 @@ class Venda{
         void setIdCliente(int id_cliente);
         int getIdCliente() const;
 
+        chrono::system_clock::time_point getData() const;
+
         string ToString() const;
         json to_json() const;
         static Venda from_json(json dic);

@@ -12,6 +12,8 @@
 #include "UI/Wt/ClientePage/ClientePage.hpp"
 #include "UI/Wt/ProdutoPage/ProdutoPage.hpp"
 #include "UI/Wt/CategoriaPage/CategoriaPage.hpp"
+#include "UI/Wt/VendaPage/VendaPage.hpp"
+#include "UI/Wt/VendaItemPage/VendaItemPage.hpp"
 
 using namespace std;
 
@@ -31,8 +33,7 @@ public:
         );
 
         root()->addWidget(make_unique<Wt::WBreak>());
-
-        // Área onde as páginas serão exibidas
+        
         auto conteudo = root()->addWidget(
             make_unique<Wt::WContainerWidget>()
         );
@@ -45,12 +46,10 @@ public:
 
             botao->clicked().connect([conteudo, nome]() {
 
-                // Limpa o conteúdo anterior
                 conteudo->clear();
 
                 if (nome == "Clientes") {
 
-                    // Abre a página de clientes
                     conteudo->addWidget(
                         make_unique<ClientePage>()
                     );
@@ -65,6 +64,18 @@ public:
 
                       conteudo -> addWidget (
                         make_unique<CategoriaPage>()
+                    );
+
+                } else if(nome == "Vendas"){
+
+                      conteudo -> addWidget (
+                        make_unique<VendaPage>()
+                    );
+
+                }  else if(nome == "Itens de venda"){
+
+                      conteudo -> addWidget (
+                        make_unique<VendaItemPage>()
                     );
 
                 }

@@ -23,6 +23,8 @@ add_executable(ComercioWeb
     UI/Wt/ClientePage/ClientePage.cpp
     UI/Wt/ProdutoPage/ProdutoPage.cpp
     UI/Wt/CategoriaPage/CategoriaPage.cpp
+    UI/Wt/VendaPage/VendaPage.cpp
+    UI/Wt/VendaItemPage/VendaItemPage.cpp
     ${MODEL_SOURCES}
     ${SERVICE_SOURCES}
 )

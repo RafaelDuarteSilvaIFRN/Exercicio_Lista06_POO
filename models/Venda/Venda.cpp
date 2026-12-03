@@ -56,6 +56,10 @@ int Venda::getIdCliente() const{
     return id_cliente;
 }
 
+chrono::system_clock::time_point Venda::getData() const {
+    return data;
+}
+
 string Venda::ToString() const{
 
     auto time_data = chrono::system_clock::to_time_t(data);
