@@ -34,31 +34,42 @@ VendaItemPage::VendaItemPage() {
 
     addWidget(make_unique<Wt::WLabel>("ID:"));
     auto campoId = addWidget(make_unique<Wt::WLineEdit>());
+    
     addWidget(make_unique<Wt::WBreak>());
-
+    addWidget(make_unique<Wt::WBreak>());
+    
     addWidget(make_unique<Wt::WLabel>("Venda:"));
     auto campoVenda = addWidget(make_unique<Wt::WComboBox>());
+    
+    addWidget(make_unique<Wt::WBreak>());
     addWidget(make_unique<Wt::WBreak>());
 
     addWidget(make_unique<Wt::WLabel>("Produto:"));
     auto campoProduto = addWidget(make_unique<Wt::WComboBox>());
+    
     addWidget(make_unique<Wt::WBreak>());
-
+    addWidget(make_unique<Wt::WBreak>());
+    
     addWidget(make_unique<Wt::WLabel>("Quantidade:"));
     auto campoQuantidade = addWidget(make_unique<Wt::WLineEdit>());
+    
     addWidget(make_unique<Wt::WBreak>());
-
-    addWidget(make_unique<Wt::WLabel>("Preço unitario:"));
-    auto campoPrecoUnit = addWidget(make_unique<Wt::WLineEdit>());
+    addWidget(make_unique<Wt::WBreak>());
+    
+   /* addWidget(make_unique<Wt::WLabel>("Preço unitario:"));
+    auto campoPrecoUnit = addWidget(make_unique<Wt::WLineEdit>()); */
+    
+    
+    addWidget(make_unique<Wt::WBreak>());
     addWidget(make_unique<Wt::WBreak>());
 
    vector<Venda> vendas = ServiceVenda::venda_Listar();
    vector<int> idVenda;
     
-    for(const Venda& venda: vendas){
+    for(const Venda& vendaItem: vendas){
 
-        campoVenda -> addItem("Venda " + to_string(venda.getId()));
-        idVenda.push_back(venda.getId());
+        campoVenda -> addItem("Venda " + to_string(vendaItem.getId()));
+        idVenda.push_back(vendaItem.getId());
     }
 
     vector<Produto> produtos = ServiceProduto::produto_listar();
@@ -71,25 +82,28 @@ VendaItemPage::VendaItemPage() {
     }
 
     auto botaoCadastrar = addWidget(
-        make_unique<Wt::WPushButton>("Cadastrar itens de venda")
+        make_unique<Wt::WPushButton>("Cadastrar itens de vendaItem")
     );
 
+    addWidget(make_unique<Wt::WBreak>());
     addWidget(make_unique<Wt::WBreak>());
 
     auto botaoBuscar = addWidget(
-        make_unique<Wt::WPushButton>("Buscar itens de venda")
+        make_unique<Wt::WPushButton>("Buscar itens de vendaItem")
     );
 
+    addWidget(make_unique<Wt::WBreak>());
     addWidget(make_unique<Wt::WBreak>());
 
     auto botaoAtualizar = addWidget(
-        make_unique<Wt::WPushButton>("Atualizar itens de venda")
+        make_unique<Wt::WPushButton>("Atualizar itens de vendaItem")
     );
 
     addWidget(make_unique<Wt::WBreak>());
+    addWidget(make_unique<Wt::WBreak>());
 
     auto botaoExcluir = addWidget(
-        make_unique<Wt::WPushButton>("Excluir itens de venda")
+        make_unique<Wt::WPushButton>("Excluir itens de vendaItem")
     );
 
     addWidget(make_unique<Wt::WBreak>());
@@ -104,13 +118,14 @@ VendaItemPage::VendaItemPage() {
     addWidget(make_unique<Wt::WBreak>());
     addWidget(make_unique<Wt::WBreak>());
     
-   /*auto atualizarTabela = [areaTabela]() {
+    auto atualizarTabela = [areaTabela]() {
 
         areaTabela->clear();
 
-        auto vendas = ServiceVenda::venda_Listar();
+        auto vendaItens = ServiceVendaItem::vendaItem_listar();
 
-        auto clientes = ServiceCliente::cliente_listar();
+        auto vendas = ServiceVenda::venda_Listar();
+        auto produtos = ServiceProduto::produto_listar();
 
         auto tabela = areaTabela->addWidget(
             make_unique<Wt::WTable>()
@@ -124,95 +139,128 @@ VendaItemPage::VendaItemPage() {
         );
 
         tabela->elementAt(0, 1)->addWidget(
-            make_unique<Wt::WText>("Cliente")
+            make_unique<Wt::WText>("Venda")
         );
 
         tabela->elementAt(0, 2)->addWidget(
-            make_unique<Wt::WText>("Total")
+            make_unique<Wt::WText>("Produto")
         );
 
         tabela->elementAt(0, 3)->addWidget(
-            make_unique<Wt::WText>("Carrinho")
+            make_unique<Wt::WText>("Preco unitario")
         );
 
        tabela->elementAt(0, 4)->addWidget(
-            make_unique<Wt::WText>("Data")
+            make_unique<Wt::WText>("Quantidade")
         );
 
         int linha = 1;
           
-        for (const auto& venda : vendas) {
-
-            time_t tempo = chrono::system_clock::to_time_t(venda.getData());
-
-            tm* dataFormatada = localtime(&tempo);
-
-            ostringstream dataString;
-
-            dataString << put_time(dataFormatada, "%d/%m/%Y %H:%M");
-
+        for (const auto& vendaItem : vendaItens) {
 
             tabela->elementAt(linha, 0)->addWidget(
-                make_unique<Wt::WText>(to_string(venda.getId()))
+                make_unique<Wt::WText>(to_string(vendaItem.getId()))
             );
 
-            string descricaoCliente = "Cliente não encontrado!";
+            string descricaoVenda = "Venda não encontrada!";
 
-           for(const auto& cliente: clientes){
+           for(const auto& venda: vendas){
 
-            if(cliente.getId() == venda.getIdCliente()){
+            if(venda.getId() == vendaItem.getIdVenda()){
 
-                descricaoCliente = cliente.getNome();
+                descricaoVenda = "Venda " + to_string(venda.getId());
                 break;
                 }
             }
 
             tabela->elementAt(linha, 1)->addWidget(
-                make_unique<Wt::WText>(descricaoCliente)
+                make_unique<Wt::WText>(descricaoVenda)
             );
 
+            string descricaoProduto = "Produto não encontrado!";
+
+           for(const auto& produto: produtos){
+
+            if(produto.getId() == vendaItem.getIdProduto()){
+
+                descricaoProduto = produto.getDescricao();
+                break;
+                }
+            }
+
             tabela->elementAt(linha, 2)->addWidget(
-                make_unique<Wt::WText>(to_string(venda.getTotal()))
+                make_unique<Wt::WText>(descricaoProduto)
             );
 
             tabela->elementAt(linha, 3)->addWidget(
-                make_unique<Wt::WText>(venda.getCarrinho() ? "sim" : "nao")
+                make_unique<Wt::WText>(to_string(vendaItem.getPreco()))
             );
 
             tabela->elementAt(linha, 4)->addWidget(
-            make_unique<Wt::WText>(dataString.str())
+            make_unique<Wt::WText>(to_string(vendaItem.getQuantidade()))
 );
 
             linha++;
         }
     };
 
-     botaoCadastrar->clicked().connect([=]() {
+    atualizarTabela();
+
+    botaoCadastrar->clicked().connect([=]() {
 
         try {
 
             int id = stoi(campoId->text().toUTF8());
-            int indiceCliente = campoCliente ->currentIndex();
+            int indiceVenda = campoVenda -> currentIndex();
+            int indiceProduto = campoProduto -> currentIndex();
+            int qtd = stoi(campoQuantidade -> text().toUTF8());
 
-             if (indiceCliente < 0 || indiceCliente >=
-                static_cast<int>(idCliente.size())) {
-
-                throw invalid_argument("Selecione um Cliente!");
+            if(qtd <= 0){
+                throw invalid_argument("A quantidade deve ser maior que zero");
             }
 
-            int id_cliente = idCliente[indiceCliente];
+            if (indiceVenda < 0 || indiceVenda >=
+                static_cast<int>(idVenda.size())) {
 
-            ServiceVenda::venda_inserir(id, id_cliente);
+                throw invalid_argument("Selecione uma venda!");
+            }
 
-            mensagem->setText("venda cadastrado com sucesso!");
+            int id_venda = idVenda[indiceVenda];
 
-            campoId->setText("");
+           
+            if (indiceProduto < 0 || indiceProduto >=
+                static_cast<int>(idProduto.size())) {
+
+                throw invalid_argument("Selecione um Produto!");
+            }
+
+            int id_produto = idProduto[indiceProduto];
+
+            ServiceVendaItem::vendaItem_inserir(id, id_venda, id_produto, qtd);
+
+            mensagem->setText("item de venda cadastrado com sucesso!");
+
+           campoId ->setText("");
+           campoQuantidade -> setText("");
+
+           if(!idVenda.empty()){
+               campoVenda -> setCurrentIndex(0); 
+            }
+
+            if(!idProduto.empty()){
+               campoProduto -> setCurrentIndex(0); 
+            }
+
+            if(qtd > produtos[indiceProduto].getEstoque()){
+               throw invalid_argument("Estoque insuficiente"); 
+            }
+
            atualizarTabela();
         }
         catch(const exception& e) {
 
             mensagem->setText(
-                string("Erro ao cadastrar venda: ") + e.what()
+                string("Erro ao cadastrar item de venda: ") + e.what()
             );
         }
     });
@@ -222,26 +270,32 @@ VendaItemPage::VendaItemPage() {
     try {
         int id = stoi(campoId->text().toUTF8());
 
-        Venda venda = ServiceVenda::venda_listar_id(id);
+        VendaItem item = ServiceVendaItem::vendaItem_listar_id(id);
 
-        campoTotal -> setText(to_string(venda.getTotal()));
+        campoQuantidade -> setText(to_string(item.getQuantidade()));
 
-        int idClienteVenda = venda.getIdCliente();
+        for(size_t i = 0; i < idVenda.size(); i++){
 
-        for(size_t i = 0; i < idCliente.size(); i++){
-
-            if(idCliente[i] == idClienteVenda){
-            campoCliente -> setCurrentIndex(i);
+            if(idVenda[i] == item.getIdVenda()){
+            campoVenda -> setCurrentIndex(i);
             break;
             }
         }
 
-        mensagem->setText("Cliente encontrado!");
+           for(size_t i = 0; i < idProduto.size(); i++){
+
+            if(idProduto[i] == item.getIdProduto()){
+            campoProduto -> setCurrentIndex(i);
+            break;
+            }
+        }
+
+        mensagem->setText("item de venda encontrado!");
 
     } catch(const exception& e) {
 
         mensagem->setText(
-            string("Erro ao buscar cliente: ") + e.what()
+            string("Erro ao buscar item de venda: ") + e.what()
         );
 
     }
@@ -254,31 +308,42 @@ botaoAtualizar -> clicked().connect([=]() {
     try {
 
             int id = stoi(campoId -> text().toUTF8());
-            double Total = stod(campoTotal ->text().toUTF8());
-            int indiceCliente = campoCliente -> currentIndex();
+            int qtd = stoi(campoQuantidade -> text().toUTF8());
+            int indiceVenda = campoVenda -> currentIndex();
+            int indiceProduto = campoProduto -> currentIndex();
 
-            if (indiceCliente < 0 || indiceCliente >= static_cast<int>(idCliente.size())) {
-            throw invalid_argument("Selecione um Cliente!");
+            if (indiceVenda < 0 || indiceVenda >= static_cast<int>(idVenda.size())) {
+            throw invalid_argument("Selecione uma venda!");
             }
 
-            int id_cliente = idCliente[indiceCliente];
+            int id_venda = idVenda[indiceVenda];
 
-            ServiceVenda::venda_atualizar(id, id_cliente, Total);
 
-            mensagem -> setText("venda atualizado com sucesso!");
+
+            if (indiceProduto < 0 || indiceProduto >= static_cast<int>(idProduto.size())) {
+            throw invalid_argument("Selecione um produto!");
+            }
+
+            int id_produto = idProduto[indiceProduto];
+
+            ServiceVendaItem::vendaItem_atualizar(id, id_venda, id_produto, qtd);
+
+            mensagem -> setText("item de venda atualizado com sucesso!");
 
             campoId->setText("");
-            campoTotal->setText("");
+            campoQuantidade -> setText("");
 
-            if(!idCliente.empty()){
-               campoCliente -> setCurrentIndex(0); 
+
+
+            if(!idVenda.empty()){
+               campoVenda -> setCurrentIndex(0); 
             }
 
             atualizarTabela();
 
         } catch(const exception& e){
 
-          mensagem -> setText(string("Erro ao atualizar venda: ") + e.what());
+          mensagem -> setText(string("Erro ao atualizar vendaItem: ") + e.what());
         }
 
 });
@@ -288,16 +353,21 @@ botaoExcluir -> clicked().connect([=](){
         try{
 
             int id = stoi(campoId -> text().toUTF8());
-            ServiceVenda::venda_excluir(id);
-            mensagem -> setText("venda excluido com sucesso");
+            ServiceVendaItem::vendaItem_excluir(id);
+            mensagem -> setText("Item de venda excluido com sucesso");
 
             atualizarTabela();
 
             campoId -> setText("");
-            campoTotal -> setText("");
+            campoQuantidade -> setText("");
 
-             if(!idCliente.empty()){
-               campoCliente -> setCurrentIndex(0); 
+
+             if(!idVenda.empty()){
+               campoVenda -> setCurrentIndex(0); 
+             }
+
+            if(!idProduto.empty()){
+               campoProduto -> setCurrentIndex(0); 
              }
 
         } catch(const exception& e){
@@ -311,6 +381,6 @@ botaoExcluir -> clicked().connect([=](){
 
     atualizarTabela();
 
-*/
+
     
 }
