@@ -33,25 +33,25 @@ CategoriaPage::CategoriaPage() {
     addWidget(make_unique<Wt::WBreak>());
 
     auto botaoCadastrar = addWidget(
-        make_unique<Wt::WPushButton>("Cadastrar cliente")
+        make_unique<Wt::WPushButton>("Cadastrar categoria")
     );
 
     addWidget(make_unique<Wt::WBreak>());
 
     auto botaoBuscar = addWidget(
-        make_unique<Wt::WPushButton>("Buscar Cliente")
+        make_unique<Wt::WPushButton>("Buscar categoria")
     );
 
     addWidget(make_unique<Wt::WBreak>());
 
     auto botaoAtualizar = addWidget(
-        make_unique<Wt::WPushButton>("Atualizar Cliente")
+        make_unique<Wt::WPushButton>("Atualizar categoria")
     );
 
     addWidget(make_unique<Wt::WBreak>());
 
     auto botaoExcluir = addWidget(
-        make_unique<Wt::WPushButton>("Excluir cliente")
+        make_unique<Wt::WPushButton>("Excluir categoria")
     );
 
     addWidget(make_unique<Wt::WBreak>());
@@ -194,5 +194,11 @@ botaoExcluir -> clicked().connect([=](){
 
 });
     
-    atualizarTabela();
+    try{
+        atualizarTabela();
+    } catch(const exception& e){
+        mensagem->setText(
+        string("Erro ao listar Categoria: ") + e.what()
+    ); 
+    }
 }

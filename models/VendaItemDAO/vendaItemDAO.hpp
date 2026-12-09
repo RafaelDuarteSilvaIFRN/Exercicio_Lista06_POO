@@ -3,24 +3,11 @@
 
 #include <vector>
 #include "../VendaItem/VendaItem.hpp"
+#include "../DAO/DAO.hpp"
 
-class VendaItemDAO{
+class VendaItemDAO : public DAO<VendaItem>{
     
-    private:
-        
-        vector<VendaItem> objetos;
-
     public:
-
-        void Inserir(VendaItem obj);
-
-        vector<VendaItem> Listar();
-
-        VendaItem Listar_Id(int id);
-
-        void Atualizar(VendaItem obj);
-
-        void Excluir(int id);
 
         void Abrir();
 

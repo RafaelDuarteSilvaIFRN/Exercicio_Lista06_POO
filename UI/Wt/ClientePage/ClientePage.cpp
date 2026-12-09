@@ -7,6 +7,8 @@
 #include <Wt/WLabel.h>
 #include <Wt/WBreak.h>
 #include <Wt/WTable.h>
+#include <Wt/WPasswordEdit.h>
+#include <Wt/WComboBox.h>
 
 #include "../../../service/ServiceCliente/serviceCliente.hpp"
 
@@ -38,6 +40,18 @@ ClientePage::ClientePage() {
 
     addWidget(make_unique<Wt::WLabel>("Telefone:"));
     auto campoFone = addWidget(make_unique<Wt::WLineEdit>());
+    addWidget(make_unique<Wt::WBreak>());
+
+    addWidget(make_unique<Wt::WLabel>("Senha:"));
+    auto campoSenha = addWidget(make_unique<Wt::WPasswordEdit>());
+
+    addWidget(make_unique<Wt::WBreak>());
+
+    addWidget(make_unique<Wt::WLabel>("Funcao:"));
+    auto campoFuncao = addWidget(make_unique<Wt::WComboBox>());
+    campoFuncao -> addItem("admin");
+    campoFuncao -> addItem("cliente");
+    campoFuncao -> addItem("entregador");
     addWidget(make_unique<Wt::WBreak>());
 
     auto botaoCadastrar = addWidget(
@@ -136,9 +150,11 @@ ClientePage::ClientePage() {
             string nome = campoNome->text().toUTF8();
             string email = campoEmail->text().toUTF8();
             string fone = campoFone->text().toUTF8();
+            string senha = campoSenha -> text().toUTF8();
+            string funcao = campoFuncao -> currentText().toUTF8();
 
             ServiceCliente::cliente_inserir(
-                id, nome, email, fone
+                id, nome, email, fone, senha, funcao
             );
 
             mensagem->setText("Cliente cadastrado com sucesso!");
@@ -227,5 +243,11 @@ botaoExcluir -> clicked().connect([=](){
 
 });
     
-    atualizarTabela();
+    try{
+        atualizarTabela();
+    } catch(const exception& e){
+        mensagem->setText(
+        string("Erro ao listar Categoria: ") + e.what()
+    ); 
+    }
 }

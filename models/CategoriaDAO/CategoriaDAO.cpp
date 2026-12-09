@@ -4,63 +4,8 @@
 #include <fstream>
 #include "CategoriaDAO.hpp"
 
+using namespace std;
 using json = nlohmann::json;
-
-void CategoriaDAO::Inserir(Categoria obj){
-     Abrir();
-
-    for(const Categoria& c: objetos){
-        if(c.getId() == obj.getId()){
-            throw invalid_argument("Categoria ja cadastrado no sistema!"); 
-        }
-    }
-
-    objetos.push_back(obj);   
-    Salvar();  
-}
-
-vector<Categoria> CategoriaDAO::Listar(){
-    Abrir();
-    return objetos;
-}
-
-Categoria CategoriaDAO::Listar_Id(int id){
-    Abrir();
-    for(const Categoria& c: objetos){
-        if(c.getId() == id){
-            return c; 
-        }
-    }
-
-    throw invalid_argument("Cliente não encontrado!");
-}
-
-void CategoriaDAO::Atualizar(Categoria obj){
-    Abrir();
-    for(Categoria& c : objetos){
-        
-        if(c.getId() == obj.getId()){
-            c = obj;
-            return;
-        }
-
-    }
-
-    throw invalid_argument("Categoria não encontrado!");
-}
-
-void CategoriaDAO::Excluir(int id){
-    Abrir();
-    for(size_t i = 0; i < objetos.size(); i++){
-
-        if(objetos[i].getId() == id){
-            objetos.erase(objetos.begin() + i);
-            return; 
-        }
-    }
-
-    throw invalid_argument("Categoria não encontrado!");
-}
 
 void CategoriaDAO::Abrir(){
     ifstream arquivo("categoria.json");

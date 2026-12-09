@@ -3,28 +3,15 @@
 
 #include <vector>
 #include "../Venda/Venda.hpp"
+#include "../DAO/DAO.hpp"
 
-class VendaDAO{
-    
-    private:
-        
-        vector<Venda> objetos;
+class VendaDAO : public DAO<Venda>{
 
     public:
 
-        void Inserir(Venda obj);
+        void Abrir() override;
 
-        vector<Venda> Listar();
-
-        Venda Listar_Id(int id);
-
-        void Atualizar(Venda obj);
-
-        void Excluir(int id);
-
-        void Abrir();
-
-        void Salvar();
+        void Salvar() override;
 };
 
 #endif

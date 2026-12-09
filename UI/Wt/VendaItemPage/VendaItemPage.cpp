@@ -192,8 +192,11 @@ VendaItemPage::VendaItemPage() {
                 make_unique<Wt::WText>(descricaoProduto)
             );
 
+            stringstream preco;
+            preco << fixed << setprecision(2) << vendaItem.getPreco() * vendaItem.getQuantidade();
+
             tabela->elementAt(linha, 3)->addWidget(
-                make_unique<Wt::WText>(to_string(vendaItem.getPreco()))
+                make_unique<Wt::WText>(preco.str())
             );
 
             tabela->elementAt(linha, 4)->addWidget(
@@ -326,6 +329,10 @@ botaoAtualizar -> clicked().connect([=]() {
 
             int id_produto = idProduto[indiceProduto];
 
+            if(qtd <= 0){
+               throw invalid_argument("A quantidade tem que ser maior que zero");
+            }
+
             ServiceVendaItem::vendaItem_atualizar(id, id_venda, id_produto, qtd);
 
             mensagem -> setText("item de venda atualizado com sucesso!");
@@ -338,8 +345,6 @@ botaoAtualizar -> clicked().connect([=]() {
             if(!idVenda.empty()){
                campoVenda -> setCurrentIndex(0); 
             }
-
-            atualizarTabela();
 
         } catch(const exception& e){
 
@@ -372,7 +377,7 @@ botaoExcluir -> clicked().connect([=](){
 
         } catch(const exception& e){
           mensagem -> setText(
-            string("Erro ao excluir Venda: ") + e.what()
+            string("Erro ao excluir item de Venda: ") + e.what()
           );
         }
 
@@ -381,6 +386,4 @@ botaoExcluir -> clicked().connect([=](){
 
     atualizarTabela();
 
-
-    
 }

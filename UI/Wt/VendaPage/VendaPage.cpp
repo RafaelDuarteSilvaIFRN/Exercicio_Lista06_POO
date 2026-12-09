@@ -153,8 +153,11 @@ VendaPage::VendaPage() {
                 make_unique<Wt::WText>(descricaoCliente)
             );
 
+            stringstream total;
+            total << fixed << setprecision(2) << venda.getTotal();
+
             tabela->elementAt(linha, 2)->addWidget(
-                make_unique<Wt::WText>(to_string(venda.getTotal()))
+                make_unique<Wt::WText>(total.str())
             );
 
             tabela->elementAt(linha, 3)->addWidget(
@@ -290,5 +293,11 @@ botaoExcluir -> clicked().connect([=](){
 
 
 });
-    atualizarTabela();
+       try{
+        atualizarTabela();
+    } catch(const exception& e){
+        mensagem->setText(
+        string("Erro ao listar vendas: ") + e.what()
+    ); 
+    }
 }

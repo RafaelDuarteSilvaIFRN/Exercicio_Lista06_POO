@@ -1,0 +1,9 @@
+[
+    {
+        "id": 1,
+        "id_produto": 1,
+        "id_venda": 1,
+        "preco": 12.5,
+        "quantidade": 5
+    }
+]

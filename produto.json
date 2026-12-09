@@ -1,0 +1,30 @@
+[
+    {
+        "descricao": "patinete eletrico",
+        "estoque": 12,
+        "id": 1,
+        "id_categoria": 3,
+        "preco": 12.5
+    },
+    {
+        "descricao": "Placa de video",
+        "estoque": 5,
+        "id": 2,
+        "id_categoria": 2,
+        "preco": 894.12
+    },
+    {
+        "descricao": "Panetone de chocolate",
+        "estoque": 40,
+        "id": 3,
+        "id_categoria": 1,
+        "preco": 15.0
+    },
+    {
+        "descricao": "Memoria RAM 8gb",
+        "estoque": 12,
+        "id": 4,
+        "id_categoria": 2,
+        "preco": 480.0
+    }
+]

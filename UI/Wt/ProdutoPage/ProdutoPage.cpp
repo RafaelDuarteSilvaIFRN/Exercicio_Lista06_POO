@@ -16,6 +16,7 @@
 #include <vector>
 #include <stdexcept>
 #include <memory>
+#include <sstream>
 
 using namespace std;
 
@@ -103,7 +104,7 @@ ProdutoPage::ProdutoPage() {
         );
 
         tabela->setStyleClass("minhaTabela");
-        tabela->setWidth(Wt::WLength("40%"));
+        tabela->setWidth(Wt::WLength("60%"));
         
         tabela->elementAt(0, 0)->addWidget(
             make_unique<Wt::WText>("ID")
@@ -137,8 +138,11 @@ ProdutoPage::ProdutoPage() {
                 make_unique<Wt::WText>(produto.getDescricao())
             );
 
+            stringstream preco;
+            preco << fixed << setprecision(2) << produto.getPreco();
+
             tabela->elementAt(linha, 2)->addWidget(
-                make_unique<Wt::WText>(to_string(produto.getPreco()))
+                make_unique<Wt::WText>(preco.str())
             );
 
             tabela->elementAt(linha, 3)->addWidget(
@@ -228,12 +232,12 @@ ProdutoPage::ProdutoPage() {
             }
         }
 
-        mensagem->setText("Cliente encontrado!");
+        mensagem->setText("Produto encontrado!");
 
     } catch(const exception& e) {
 
         mensagem->setText(
-            string("Erro ao buscar cliente: ") + e.what()
+            string("Erro ao buscar produto: ") + e.what()
         );
 
     }
@@ -302,7 +306,7 @@ botaoExcluir -> clicked().connect([=](){
 
         } catch(const exception& e){
           mensagem -> setText(
-            string("Erro ao excluir cliente: ") + e.what()
+            string("Erro ao excluir produto: ") + e.what()
           );
         }
 

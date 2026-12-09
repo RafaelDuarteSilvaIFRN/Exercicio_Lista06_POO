@@ -7,7 +7,6 @@ class ProdutoPage: public Wt::WContainerWidget {
 
 public:
     ProdutoPage();
-
 };
 
 #endif

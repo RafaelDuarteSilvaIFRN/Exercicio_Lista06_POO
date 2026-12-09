@@ -1,0 +1,26 @@
+[
+    {
+        "email": "admin",
+        "fone": "0",
+        "funcao": "admin",
+        "id": 1,
+        "nome": "admin",
+        "senha": "admin123"
+    },
+    {
+        "email": "rafa",
+        "fone": "1",
+        "funcao": "cliente",
+        "id": 2,
+        "nome": "rafa",
+        "senha": "1"
+    },
+    {
+        "email": "teste",
+        "fone": "123",
+        "funcao": "cliente",
+        "id": 3,
+        "nome": "teste",
+        "senha": "321"
+    }
+]

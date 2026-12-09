@@ -1,30 +1,15 @@
 #ifndef CLIENTEDAO_HPP
 #define CLIENTEDAO_HPP
 
-#include <vector>
 #include "../Cliente/Cliente.hpp"
+#include "../DAO/DAO.hpp"
 
-class ClienteDAO{
+class ClienteDAO : public DAO<Cliente>{
     
-    private:
-        
-        vector<Cliente> objetos;
-
     public:
-
-        void Inserir(Cliente obj);
-
-        vector<Cliente> Listar();
-
-        Cliente Listar_Id(int id);
-
-        void Atualizar(Cliente obj);
-
-        void Excluir(int id);
-
-        void Abrir();
-
-        void Salvar();
+        void Abrir() override;
+        void Salvar() override;
+    
 };
 
 #endif
