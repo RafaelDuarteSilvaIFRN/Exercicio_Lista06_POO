@@ -50,3 +50,59 @@ void ServiceVenda::venda_excluir(int id) {
     vendadao.Excluir(v.getId());
     vendadao.Salvar();
 }
+
+int ServiceVenda::venda_carrinho(int id_cliente){
+
+    for(const Venda& v: venda_Listar()){
+        if(id_cliente == v.getIdCliente() && v.getCarrinho()){
+           return v.getId(); 
+        }
+    }
+
+    return 0;
+}
+
+int ServiceVenda::venda_id(){
+
+    int PercorrerIdVenda = 0;
+
+    for(const Venda& v: ServiceVenda::venda_Listar()){
+
+        if(v.getId() > PercorrerIdVenda){
+           PercorrerIdVenda = v.getId(); 
+        }
+
+
+    }
+    return PercorrerIdVenda + 1;
+}
+
+int ServiceVenda::venda_CriarCarrinho(int id_cliente){
+
+    if (id_cliente <= 0) {
+        throw invalid_argument("id de cliente não encontrado!");
+    }
+
+    clienteDAO.Listar_Id(id_cliente);
+    
+    int idCarrinho = venda_carrinho(id_cliente);
+    
+    if(idCarrinho > 0){
+
+        return idCarrinho;
+        
+    }
+    
+    Venda v(venda_id());
+
+    v.setIdCliente(id_cliente);
+    v.setCarrinho(true);
+
+
+    vendadao.Abrir();
+
+    vendadao.Inserir(v);
+    vendadao.Salvar();
+
+    return v.getId();
+}

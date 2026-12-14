@@ -20,6 +20,8 @@ class ServiceVenda{
         static vector<Venda> venda_Listar();
         static Venda venda_listar_id(int id);
         static int venda_carrinho(int id_cliente);
+        static int venda_CriarCarrinho(int id_cliente);
+        static int venda_id();
         static void venda_atualizar(int id, int id_cliente, double total);
         static void venda_excluir(int id);
 

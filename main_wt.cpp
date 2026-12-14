@@ -17,6 +17,7 @@
 #include "UI/Wt/VendaItemPage/VendaItemPage.hpp"
 #include "UI/Wt/CadastroPage/CadastroPage.hpp"
 #include "UI/Wt/LoginPage/LoginPage.hpp"
+#include "UI/Wt/CarrinhoPage/CarrinhoPage.hpp"
 #include "service/ServiceCliente/serviceCliente.hpp"
 
 using namespace std;
@@ -115,57 +116,37 @@ public:
 
 
                         botaoClientes -> clicked().connect([conteudo](){
-
-                            conteudo -> clear();
-                            conteudo -> addWidget(make_unique<Wt::WText>("<h2>Meus Dados</h2>"));
-                            conteudo -> addWidget(
-                                make_unique<ClientePage>()
-                            );
-
+                                conteudo -> clear();
+                                conteudo -> addWidget(make_unique<Wt::WText>("<h2>Meus Dados</h2>"));
+                                conteudo -> addWidget(make_unique<ClientePage>());
                         });
 
                         botaoProdutos -> clicked().connect([conteudo](){
-
                             conteudo -> clear();
                             conteudo -> addWidget(make_unique<Wt::WText>("<h2>Meus Dados</h2>"));
-                            conteudo -> addWidget(
-                                make_unique<ProdutoPage>()
-                            );
-
+                            conteudo -> addWidget(make_unique<ProdutoPage>());
                         });
 
                         botaoCategorias -> clicked().connect([conteudo](){
-
                             conteudo -> clear();
                             conteudo -> addWidget(make_unique<Wt::WText>("<h2>Meus Dados</h2>"));
-                            conteudo -> addWidget(
-                                make_unique<CategoriaPage>()
-                            );
-
+                            conteudo -> addWidget(make_unique<CategoriaPage>());
                         }); 
 
                         botaoVendas -> clicked().connect([conteudo](){
-
                             conteudo -> clear();
                             conteudo -> addWidget(make_unique<Wt::WText>("<h2>Meus Dados</h2>"));
-                            conteudo -> addWidget(
-                                make_unique<VendaPage>()
-                            );
+                            conteudo -> addWidget(make_unique<VendaPage>());
 
                         });
 
                         botaoItemVendas -> clicked().connect([conteudo](){
-
                             conteudo -> clear();
                             conteudo -> addWidget(make_unique<Wt::WText>("<h2>Meus Dados</h2>"));
-                            conteudo -> addWidget(
-                                make_unique<VendaItemPage>()
-                            );
-
+                            conteudo -> addWidget(make_unique<VendaItemPage>());
                         });
 
 
-                        
                     } else if(funcaoUsuario == "entregador"){
                         
                         conteudo -> addWidget(
@@ -197,13 +178,9 @@ public:
                         make_unique<Wt::WPushButton>("Perfil")
                       );
 
-                      botaoProdutos -> clicked().connect([conteudo](){
-
+                      botaoProdutos -> clicked().connect([conteudo, id = this -> idCliente](){
                             conteudo -> clear();
-                            conteudo -> addWidget(
-                                make_unique<ClienteProdutoPage>()
-                            );
-
+                            conteudo -> addWidget(make_unique<ClienteProdutoPage>(id));
                       });
 
                       
@@ -217,12 +194,9 @@ public:
                       });
 
                       
-                      botaoCarrinho -> clicked().connect([conteudo](){
-
+                      botaoCarrinho -> clicked().connect([conteudo, id = this -> idCliente](){
                             conteudo -> clear();
-                            conteudo -> addWidget(
-                                make_unique<Wt::WText>("Meu carrinho")
-                            );
+                            conteudo -> addWidget(make_unique<CarrinhoPage>(id));
 
                       });
 
@@ -247,9 +221,9 @@ public:
 };
 
 int main(int argc, char** argv) {
-
     return Wt::WRun(argc, argv,
         [](const Wt::WEnvironment& env) {
+  
             return make_unique<MinhaAplicacao>(env);
         }
     );

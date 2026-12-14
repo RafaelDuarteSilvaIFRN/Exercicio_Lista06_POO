@@ -9,6 +9,8 @@
 
 #include "../../../service/ServiceProduto/serviceProduto.hpp"
 #include "../../../service/ServiceCategoria/serviceCategoria.hpp"
+#include "../../../service/ServiceVenda/serviceVenda.hpp"
+#include "../../../service/ServiceVendaItem/serviceVendaItem.hpp"
 
 #include <string>
 #include <vector>
@@ -16,7 +18,7 @@
 
 using namespace std;
 
-ClienteProdutoPage::ClienteProdutoPage(){
+ClienteProdutoPage::ClienteProdutoPage(int id){
 
     addWidget(make_unique<Wt::WText>("Categoria: "));
 
@@ -91,6 +93,7 @@ ClienteProdutoPage::ClienteProdutoPage(){
             tabela -> elementAt(0, 0) -> addWidget(make_unique<Wt::WText>("Produto"));
             tabela -> elementAt(0, 1) -> addWidget(make_unique<Wt::WText>("Preço"));
             tabela -> elementAt(0, 2) -> addWidget(make_unique<Wt::WText>("Estoque"));
+            tabela -> elementAt(0, 3) -> addWidget(make_unique<Wt::WText>("Ação"));
 
             int linha = 1;
 
@@ -100,18 +103,26 @@ ClienteProdutoPage::ClienteProdutoPage(){
                 preco << fixed << setprecision(2) << produto.getPreco();
 
                 tabela -> elementAt(linha, 0) -> addWidget(
-                    make_unique<Wt::WText>(produto.getDescricao())
-                );
+                    make_unique<Wt::WText>(produto.getDescricao()));
                 
                 tabela -> elementAt(linha, 1) -> addWidget(
-                    make_unique<Wt::WText>("R$ " + preco.str())
-                );
+                    make_unique<Wt::WText>("R$ " + preco.str()));
                 
                 tabela -> elementAt(linha, 2) -> addWidget(
-                    make_unique<Wt::WText>(to_string(produto.getEstoque()))
-                );
+                    make_unique<Wt::WText>(to_string(produto.getEstoque())));
+                
+                auto botaoAdd = tabela -> elementAt(linha, 3) -> addWidget(
+                    make_unique<Wt::WPushButton>("Adicionar ao carrinho"));
+              
+                botaoAdd -> clicked().connect([idCliente = id, idProduto = produto.getId()](){
+
+                   int idCarrinho = ServiceVenda::venda_CriarCarrinho(idCliente);
+                   ServiceVendaItem::vendaItem_adicionarUnidade(idCarrinho, idProduto);
+                   
+                });
+
                 linha++;
-        }
+            }
         } catch(const exception& e){
             areaTabela -> clear();
 
@@ -125,7 +136,6 @@ ClienteProdutoPage::ClienteProdutoPage(){
     botaoFiltro -> clicked().connect([=](){
         atualizarTabela();
     });
-
 
     atualizarTabela();
 }

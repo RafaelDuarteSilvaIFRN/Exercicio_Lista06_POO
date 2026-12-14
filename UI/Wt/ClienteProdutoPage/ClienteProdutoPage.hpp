@@ -6,7 +6,7 @@
 class ClienteProdutoPage: public Wt::WContainerWidget {
 
 public:
-    ClienteProdutoPage();
+    ClienteProdutoPage(int id);
 };
 
 #endif

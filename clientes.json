@@ -22,5 +22,13 @@
         "id": 3,
         "nome": "teste",
         "senha": "321"
+    },
+    {
+        "email": "rafita",
+        "fone": "12345",
+        "funcao": "cliente",
+        "id": 4,
+        "nome": "rafita",
+        "senha": "123"
     }
 ]

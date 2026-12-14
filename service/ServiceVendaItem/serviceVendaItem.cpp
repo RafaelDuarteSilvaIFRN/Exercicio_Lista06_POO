@@ -36,9 +36,40 @@ void ServiceVendaItem::vendaItem_inserir(int id, int id_venda, int id_produto, i
     vendaItemDAO.Salvar();
 }
 
+void ServiceVendaItem::vendaItem_adicionarUnidade(int id_venda, int id_produto){
+
+    for(const VendaItem& item: vendaItem_listar()){
+
+        if(item.getIdVenda() == id_venda && item.getIdProduto() == id_produto){
+            int qtdAtual = item.getQuantidade();
+
+            ServiceVendaItem::vendaItem_atualizar(item.getId(), id_venda, id_produto, qtdAtual  + 1);
+            return;
+        }
+
+    }
+    int id = vendaItem_id();
+    ServiceVendaItem::vendaItem_inserir(id, id_venda, id_produto, 1);
+}
+
 vector<VendaItem> ServiceVendaItem::vendaItem_listar() {
     vendaItemDAO.Abrir();
     return vendaItemDAO.Listar();
+}
+
+int ServiceVendaItem::vendaItem_id(){
+
+    int idVendaItem = 0;
+
+    for(const VendaItem& v: ServiceVendaItem::vendaItem_listar()){
+
+        if(v.getId() > idVendaItem){
+           idVendaItem = v.getId(); 
+        }
+
+
+    }
+    return idVendaItem + 1;
 }
 
 VendaItem ServiceVendaItem::vendaItem_listar_id(int id) {

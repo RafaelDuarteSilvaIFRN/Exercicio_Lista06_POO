@@ -28,6 +28,7 @@ add_executable(ComercioWeb
     UI/Wt/VendaItemPage/VendaItemPage.cpp
     UI/Wt/CadastroPage/CadastroPage.cpp
     UI/Wt/LoginPage/LoginPage.cpp
+    UI/Wt/CarrinhoPage/CarrinhoPage.cpp
     ${MODEL_SOURCES}
     ${SERVICE_SOURCES}
 )
