@@ -5,29 +5,21 @@
         "funcao": "admin",
         "id": 1,
         "nome": "admin",
-        "senha": "admin123"
+        "senha": "admin"
     },
     {
-        "email": "rafa",
-        "fone": "1",
+        "email": "rafa@gmail.com",
+        "fone": "1234",
         "funcao": "cliente",
         "id": 2,
         "nome": "rafa",
-        "senha": "1"
+        "senha": "123"
     },
     {
-        "email": "teste",
+        "email": "rafita@gmail.com",
         "fone": "123",
         "funcao": "cliente",
         "id": 3,
-        "nome": "teste",
-        "senha": "321"
-    },
-    {
-        "email": "rafita",
-        "fone": "12345",
-        "funcao": "cliente",
-        "id": 4,
         "nome": "rafita",
         "senha": "123"
     }

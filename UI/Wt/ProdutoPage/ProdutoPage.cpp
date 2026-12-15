@@ -47,6 +47,10 @@ ProdutoPage::ProdutoPage() {
     addWidget(make_unique<Wt::WLabel>("Categoria:"));
     auto campoCategoria = addWidget(make_unique<Wt::WComboBox>());
     addWidget(make_unique<Wt::WBreak>());
+    
+    addWidget(make_unique<Wt::WLabel>("Imagem:"));
+    auto campoImagem = addWidget(make_unique<Wt::WLineEdit>());
+    addWidget(make_unique<Wt::WBreak>());
 
     vector<Categoria> categorias = ServiceCategoria::categoria_listar();
     vector<int> idCategoria;
@@ -178,6 +182,7 @@ ProdutoPage::ProdutoPage() {
             double preco = stod(campoPreco->text().toUTF8());
             int estoque = stoi(campoEstoque->text().toUTF8());
             int indiceCategoria = campoCategoria->currentIndex();
+            string imagem = campoImagem -> text().toUTF8();
 
              if (indiceCategoria < 0 ||
                 static_cast<size_t>(indiceCategoria) >= idCategoria.size()) {
@@ -188,7 +193,7 @@ ProdutoPage::ProdutoPage() {
             int id_categoria = idCategoria[indiceCategoria];
 
             ServiceProduto::produto_inserir(
-                id, id_categoria, estoque, descricao, preco
+                id, id_categoria, estoque, descricao, preco, imagem
             );
 
             mensagem->setText("Produto cadastrado com sucesso!");
@@ -199,6 +204,7 @@ ProdutoPage::ProdutoPage() {
             campoDescricao->setText("");
             campoPreco->setText("");
             campoEstoque->setText("");
+            campoImagem -> setText("");
             if(!idCategoria.empty()){
                campoCategoria -> setCurrentIndex(0); 
             }
@@ -221,6 +227,7 @@ ProdutoPage::ProdutoPage() {
         campoDescricao->setText(produto.getDescricao());
         campoPreco->setText(to_string(produto.getPreco()));
         campoEstoque->setText(to_string(produto.getEstoque()));
+        campoImagem -> setText(produto.getImagem());
 
         int idCategoriaProd = produto.getIdCategoria();
 
@@ -254,6 +261,7 @@ botaoAtualizar -> clicked().connect([=]() {
             string descricao = campoDescricao ->text().toUTF8();
             double preco = stod(campoPreco ->text().toUTF8());
             int estoque = stoi(campoEstoque ->text().toUTF8());
+            string imagem = campoImagem -> text().toUTF8();
 
             int indiceCategoria = campoCategoria -> currentIndex();
 
@@ -265,7 +273,7 @@ botaoAtualizar -> clicked().connect([=]() {
             int id_categoria = idCategoria[indiceCategoria];
 
              ServiceProduto::produto_atualizar(
-            id, id_categoria, estoque, descricao, preco
+                 id, id_categoria, estoque, descricao, preco, imagem
              );
 
             mensagem -> setText("Produto atualizado com sucesso!");
@@ -274,6 +282,7 @@ botaoAtualizar -> clicked().connect([=]() {
             campoDescricao->setText("");
             campoPreco->setText("");
             campoEstoque->setText("");
+            campoImagem->setText("");
             if(!idCategoria.empty()){
                campoCategoria -> setCurrentIndex(0); 
             }

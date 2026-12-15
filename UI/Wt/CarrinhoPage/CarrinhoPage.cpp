@@ -32,12 +32,36 @@ CarrinhoPage::CarrinhoPage(int id) {
 
     areaTabela = addWidget(make_unique<Wt::WContainerWidget>());
 
-     atualizarTabela();
+    auto mensagem = addWidget(make_unique<Wt::WText>(""));
+
+    auto botaoComprar = addWidget(
+       make_unique<Wt::WPushButton>("Finalizar compra") 
+    );
+
+    botaoComprar -> clicked().connect([this, mensagem](){
+        try{
+            ServiceVenda::venda_finalizar(idCliente);
+            mensagem -> setText("Compra realizada com sucesso!");
+            atualizarTabela();
+        } catch(const exception& e){
+            mensagem -> setText(
+                string("Erro ao finalizar compra: ") + e.what()
+            );
+        }
+    });
+
+    atualizarTabela();
 }
    
 void CarrinhoPage::atualizarTabela() {
 
     areaTabela->clear();
+
+    int carrinhoId = ServiceVenda::venda_carrinho(idCliente);
+    if(carrinhoId <= 0){
+      areaTabela -> addWidget(make_unique<Wt::WText>("Carrinho Vazio!")); 
+       return;
+    }
 
     auto tabela = areaTabela->addWidget(
         make_unique<Wt::WTable>()
@@ -67,7 +91,6 @@ void CarrinhoPage::atualizarTabela() {
     );
 
     int linha = 1;
-    int carrinhoId = ServiceVenda::venda_carrinho(idCliente);
     double TotalCompras = 0.0;
 
     for (const VendaItem& item : ServiceVendaItem::vendaItem_listar()) {

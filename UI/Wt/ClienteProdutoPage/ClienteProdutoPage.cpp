@@ -6,6 +6,7 @@
 #include <Wt/WPushButton.h>
 #include <Wt/WTable.h>
 #include <Wt/WContainerWidget.h>
+#include <Wt/WImage.h>
 
 #include "../../../service/ServiceProduto/serviceProduto.hpp"
 #include "../../../service/ServiceCategoria/serviceCategoria.hpp"
@@ -90,35 +91,55 @@ ClienteProdutoPage::ClienteProdutoPage(int id){
             tabela -> setStyleClass("MinhaTabela");
             tabela -> setWidth(Wt::WLength("40%"));
 
-            tabela -> elementAt(0, 0) -> addWidget(make_unique<Wt::WText>("Produto"));
-            tabela -> elementAt(0, 1) -> addWidget(make_unique<Wt::WText>("Preço"));
-            tabela -> elementAt(0, 2) -> addWidget(make_unique<Wt::WText>("Estoque"));
-            tabela -> elementAt(0, 3) -> addWidget(make_unique<Wt::WText>("Ação"));
+            tabela -> elementAt(0, 0) -> addWidget(make_unique<Wt::WText>("Foto"));
+            tabela -> elementAt(0, 1) -> addWidget(make_unique<Wt::WText>("Produto"));
+            tabela -> elementAt(0, 2) -> addWidget(make_unique<Wt::WText>("Preço"));
+            tabela -> elementAt(0, 3) -> addWidget(make_unique<Wt::WText>("Estoque"));
+            tabela -> elementAt(0, 4) -> addWidget(make_unique<Wt::WText>("Ação"));
 
             int linha = 1;
 
+            auto mensagem = addWidget(make_unique<Wt::WText>(""));
+
             for(const Produto& produto: produtos){
+
+                if(!produto.getImagem().empty()){
+                   auto foto = tabela -> elementAt(linha, 0) -> addWidget(
+                    make_unique<Wt::WImage>(produto.getImagem()));
+
+                    foto -> setWidth(Wt::WLength("110px"));
+                } else{
+                    tabela->elementAt(linha, 0)->addWidget(
+                    make_unique<Wt::WText>("Sem foto")
+                    );
+                }
 
                 stringstream preco;
                 preco << fixed << setprecision(2) << produto.getPreco();
 
-                tabela -> elementAt(linha, 0) -> addWidget(
+                tabela -> elementAt(linha, 1) -> addWidget(
                     make_unique<Wt::WText>(produto.getDescricao()));
                 
-                tabela -> elementAt(linha, 1) -> addWidget(
+                tabela -> elementAt(linha, 2) -> addWidget(
                     make_unique<Wt::WText>("R$ " + preco.str()));
                 
-                tabela -> elementAt(linha, 2) -> addWidget(
+                tabela -> elementAt(linha, 3) -> addWidget(
                     make_unique<Wt::WText>(to_string(produto.getEstoque())));
                 
-                auto botaoAdd = tabela -> elementAt(linha, 3) -> addWidget(
+                auto botaoAdd = tabela -> elementAt(linha, 4) -> addWidget(
                     make_unique<Wt::WPushButton>("Adicionar ao carrinho"));
               
-                botaoAdd -> clicked().connect([idCliente = id, idProduto = produto.getId()](){
+                botaoAdd -> clicked().connect([idCliente = id, idProduto = produto.getId(), mensagem](){
 
-                   int idCarrinho = ServiceVenda::venda_CriarCarrinho(idCliente);
-                   ServiceVendaItem::vendaItem_adicionarUnidade(idCarrinho, idProduto);
-                   
+                   try{ 
+                
+                        int idCarrinho = ServiceVenda::venda_CriarCarrinho(idCliente);
+                        ServiceVendaItem::vendaItem_adicionarUnidade(idCarrinho, idProduto);
+                        mensagem -> setText("Produto adicionado ao carrinho!");
+                    }catch(const exception& e){
+                        mensagem -> setText(string("Erro: ") + e.what());
+                    }
+
                 });
 
                 linha++;

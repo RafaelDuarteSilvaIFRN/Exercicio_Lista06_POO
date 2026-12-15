@@ -1,37 +1,16 @@
 [
     {
         "carrinho": false,
-        "data": 1796771140,
+        "data": 1797316343,
         "id": 1,
         "id_cliente": 2,
-        "total": 0.0
+        "total": 30.0
     },
     {
         "carrinho": false,
-        "data": 1796787010,
+        "data": 1797316348,
         "id": 2,
-        "id_cliente": 1,
-        "total": 0.0
-    },
-    {
-        "carrinho": true,
-        "data": 1797136029,
-        "id": 3,
-        "id_cliente": 1,
-        "total": 0.0
-    },
-    {
-        "carrinho": true,
-        "data": 1797136219,
-        "id": 4,
-        "id_cliente": 2,
-        "total": 0.0
-    },
-    {
-        "carrinho": true,
-        "data": 1797217673,
-        "id": 5,
-        "id_cliente": 4,
-        "total": 0.0
+        "id_cliente": 3,
+        "total": 700.0
     }
 ]

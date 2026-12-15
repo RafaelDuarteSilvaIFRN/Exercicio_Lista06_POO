@@ -15,6 +15,7 @@ class Produto{
         double preco;
         int estoque;
         int id_categoria;
+        string imagem;
 
     public:
         Produto(int id, string d, double p, int e);
@@ -33,6 +34,9 @@ class Produto{
 
         void setIdCategoria(int id_categoria);
         int getIdCategoria() const;
+
+        void setImagem(string imagem);
+        string getImagem() const;
 
         string ToString() const;
         json to_json() const;

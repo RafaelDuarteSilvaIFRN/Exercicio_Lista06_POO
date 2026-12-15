@@ -17,6 +17,7 @@
 #include "UI/Wt/VendaItemPage/VendaItemPage.hpp"
 #include "UI/Wt/CadastroPage/CadastroPage.hpp"
 #include "UI/Wt/LoginPage/LoginPage.hpp"
+#include "UI/Wt/MinhasComprasPage/MinhasComprasPage.hpp" 
 #include "UI/Wt/CarrinhoPage/CarrinhoPage.hpp"
 #include "service/ServiceCliente/serviceCliente.hpp"
 
@@ -184,11 +185,11 @@ public:
                       });
 
                       
-                      botaoCompras -> clicked().connect([conteudo](){
+                      botaoCompras -> clicked().connect([conteudo, id = this -> idCliente](){
 
                             conteudo -> clear();
                             conteudo -> addWidget(
-                                make_unique<Wt::WText>("Minhas compras")
+                                make_unique<MinhasComprasPage>(id)
                             );
 
                       });

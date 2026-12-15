@@ -5,7 +5,8 @@
 #include "../../models/Venda/Venda.hpp"
 #include "../../models/VendaDAO/VendaDAO.hpp"
 #include "../../models/ClienteDAO/ClienteDAO.hpp"
-#
+#include "../ServiceVendaItem/serviceVendaItem.hpp"
+#include "../ServiceProduto/serviceProduto.hpp"
 
 using namespace std;
 
@@ -23,6 +24,7 @@ class ServiceVenda{
         static int venda_CriarCarrinho(int id_cliente);
         static int venda_id();
         static void venda_atualizar(int id, int id_cliente, double total);
+        static void venda_finalizar(int id_cliente);
         static void venda_excluir(int id);
 
 };

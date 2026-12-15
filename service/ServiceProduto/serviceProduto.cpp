@@ -5,7 +5,7 @@
 ProdutoDAO ServiceProduto::produtoDAO;
 CategoriaDAO ServiceProduto::categoriaDAO;
 
-void ServiceProduto::produto_inserir(int id, int id_categoria, int estoque, string descricao, double preco) {
+void ServiceProduto::produto_inserir(int id, int id_categoria, int estoque, string descricao, double preco, string imagem) {
     if (id_categoria <= 0) {
         throw invalid_argument("id de categoria não encontrado!");
     }
@@ -15,6 +15,7 @@ void ServiceProduto::produto_inserir(int id, int id_categoria, int estoque, stri
 
     produtoDAO.Abrir();
     Produto p(id, descricao, preco, estoque);
+    p.setImagem(imagem);
     p.setIdCategoria(id_categoria);
     produtoDAO.Inserir(p);
     produtoDAO.Salvar();
@@ -30,7 +31,7 @@ Produto ServiceProduto::produto_listar_id(int id) {
     return produtoDAO.Listar_Id(id);
 }
 
-void ServiceProduto::produto_atualizar(int id, int id_categoria, int estoque, string descricao, double preco) {
+void ServiceProduto::produto_atualizar(int id, int id_categoria, int estoque, string descricao, double preco, string imagem) {
     if (id_categoria <= 0) {
         throw invalid_argument("Categoria vazio!\n");
     }
@@ -44,6 +45,7 @@ void ServiceProduto::produto_atualizar(int id, int id_categoria, int estoque, st
     p.setDescricao(descricao);
     p.setPreco(preco);
     p.setEstoque(estoque);
+    p.setImagem(imagem);
 
     produtoDAO.Atualizar(p);
     produtoDAO.Salvar();

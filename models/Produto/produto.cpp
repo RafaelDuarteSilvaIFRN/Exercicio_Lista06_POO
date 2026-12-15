@@ -8,7 +8,6 @@ Produto::Produto(int id, string d, double p, int e){
     setDescricao(d);
     setPreco(p);
     setEstoque(e);
-    this -> id_categoria = id_categoria;
 }
 
 void Produto::setId(int id){
@@ -84,6 +83,14 @@ int Produto::getIdCategoria() const{
     return id_categoria;
 }
 
+void Produto::setImagem(string imagem){
+    this -> imagem = imagem;
+}
+
+string Produto::getImagem() const{
+    return imagem;
+}
+
 json Produto::to_json() const {
 
     json dados;
@@ -93,6 +100,7 @@ json Produto::to_json() const {
     dados["preco"] = preco;
     dados["estoque"] = estoque;
     dados["id_categoria"] = id_categoria;
+    dados["imagem"] = imagem;
 
     return dados;
 }
@@ -107,6 +115,10 @@ Produto Produto::from_json(json dic){
     Produto p(id, descricao, preco, estoque);
 
     if(dic.contains("id_categoria")) p.id_categoria = dic.at("id_categoria").get<int>();
+
+    if(dic.contains("imagem")){
+        p.setImagem(dic.at("imagem").get<string>());
+    }
 
     return p;
     

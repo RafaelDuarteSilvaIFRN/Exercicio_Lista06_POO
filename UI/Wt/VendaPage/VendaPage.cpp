@@ -161,7 +161,7 @@ VendaPage::VendaPage() {
             );
 
             tabela->elementAt(linha, 3)->addWidget(
-                make_unique<Wt::WText>(venda.getCarrinho() ? "sim" : "nao")
+                make_unique<Wt::WText>(venda.getCarrinho() ? "Carrinho aberto" : "Compra finalizada")
             );
 
             tabela->elementAt(linha, 4)->addWidget(

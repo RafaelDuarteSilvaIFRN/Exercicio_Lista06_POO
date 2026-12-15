@@ -60,6 +60,65 @@ int ServiceVenda::venda_carrinho(int id_cliente){
     }
 
     return 0;
+    
+}
+
+void ServiceVenda::venda_finalizar(int id_cliente){
+
+    int carrinhoId = venda_carrinho(id_cliente);
+    if(carrinhoId <= 0){
+        throw invalid_argument("Nenhum carrinho encontrado!");
+    }
+
+    bool itensCheck = false;
+
+    for(const VendaItem& item: ServiceVendaItem::vendaItem_listar()){
+
+        if(item.getIdVenda() == carrinhoId){
+            itensCheck = true;
+
+            Produto produto = ServiceProduto::produto_listar_id(item.getIdProduto());
+
+            if(item.getQuantidade() > produto.getEstoque()){
+               throw invalid_argument("Estoque insuficiente!"); 
+            }
+
+        }
+
+
+    }
+
+    if(itensCheck == false){
+       throw invalid_argument("Carrinho vazio!"); 
+    }
+
+
+    double compraTotal = 0.0;
+
+    for(const VendaItem& item: ServiceVendaItem::vendaItem_listar()){
+
+        if(item.getIdVenda() == carrinhoId){
+            Produto produto = ServiceProduto::produto_listar_id(item.getIdProduto());
+            int estoqueNovo = produto.getEstoque() - item.getQuantidade();
+
+            ServiceProduto::produto_atualizar(
+                produto.getId(), produto.getIdCategoria(), 
+                estoqueNovo, produto.getDescricao(), 
+                produto.getPreco(), produto.getImagem()
+            );
+            compraTotal += item.getPreco() * item.getQuantidade();
+        }
+
+    }
+
+
+    vendadao.Abrir();
+    Venda v = vendadao.Listar_Id(carrinhoId);
+    v.setTotal(compraTotal);
+    v.setCarrinho(false);
+
+    vendadao.Atualizar(v);
+    vendadao.Salvar();
 }
 
 int ServiceVenda::venda_id(){

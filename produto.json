@@ -1,30 +1,18 @@
 [
     {
-        "descricao": "patinete eletrico",
-        "estoque": 12,
+        "descricao": "Feijoada",
+        "estoque": 9,
         "id": 1,
-        "id_categoria": 3,
-        "preco": 12.5
+        "id_categoria": 1,
+        "imagem": "images/produtos/feijoada.jpg",
+        "preco": 30.0
     },
     {
-        "descricao": "Placa de video",
-        "estoque": 5,
+        "descricao": "Memoria Ram",
+        "estoque": 9,
         "id": 2,
         "id_categoria": 2,
-        "preco": 894.12
-    },
-    {
-        "descricao": "Panetone de chocolate",
-        "estoque": 40,
-        "id": 3,
-        "id_categoria": 1,
-        "preco": 15.0
-    },
-    {
-        "descricao": "Memoria RAM 8gb",
-        "estoque": 12,
-        "id": 4,
-        "id_categoria": 2,
-        "preco": 480.0
+        "imagem": "images/produtos/memoria_ram.jpg",
+        "preco": 700.0
     }
 ]
