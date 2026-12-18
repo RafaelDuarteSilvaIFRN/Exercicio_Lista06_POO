@@ -165,3 +165,59 @@ int ServiceVenda::venda_CriarCarrinho(int id_cliente){
 
     return v.getId();
 }
+
+void ServiceVenda::venda_distribuir(int idVenda, int idEntregador){
+
+     if (idEntregador <= 0) {
+        throw invalid_argument("Entregador invalido!");
+    }
+
+    vendadao.Abrir();
+
+    Venda venda = vendadao.Listar_Id(idVenda);
+
+    if (venda.getCarrinho()) {
+        throw invalid_argument("Compra não finalizada!");
+    }
+
+    if (venda.getIdEntregador() != 0) {
+        throw invalid_argument("Compra ja foi atribuida");
+    }
+
+    if (venda.getEntregue()) {
+        throw invalid_argument("compra ja foi entregue!");
+    }
+
+    clienteDAO.Abrir();
+
+    Cliente entregador = clienteDAO.Listar_Id(idEntregador);
+
+    if (entregador.getFuncao() != "entregador") {
+        throw invalid_argument("Usuario selecionado nao e um entregador!");
+    }
+
+    venda.setIdEntregador(idEntregador);
+
+    vendadao.Atualizar(venda);
+    vendadao.Salvar();
+}
+
+void ServiceVenda::venda_confirmarEntrega(int idVenda, int idEntregador){
+
+    vendadao.Abrir();
+
+    Venda venda = vendadao.Listar_Id(idVenda);
+
+    if(venda.getIdEntregador() != idEntregador){
+       throw invalid_argument("Essa entrega não pertence a você"); 
+    }
+
+    if(venda.getEntregue()){
+       throw invalid_argument("Entrega ja foi confirmado!"); 
+    }
+
+    venda.setEntregue(true);
+
+    vendadao.Atualizar(venda);
+    vendadao.Salvar();
+}

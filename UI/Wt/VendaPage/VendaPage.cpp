@@ -77,6 +77,58 @@ VendaPage::VendaPage() {
     addWidget(make_unique<Wt::WBreak>());
     addWidget(make_unique<Wt::WBreak>());
 
+    addWidget(make_unique<Wt::WLabel>("Venda para distribuir:"));
+
+    auto campoDistribuir = addWidget(
+        make_unique<Wt::WComboBox>()
+    );
+
+    addWidget(make_unique<Wt::WBreak>());
+
+    addWidget(make_unique<Wt::WLabel>("Entregador: "));
+
+    auto campoEntregador = addWidget(
+        make_unique<Wt::WComboBox>()
+    );
+
+    vector<int> idDistribuirVendas;
+
+    for (const Venda& venda: ServiceVenda::venda_Listar()){
+
+        if(!venda.getCarrinho() && 
+           venda.getIdEntregador() == 0 && 
+           !venda.getEntregue()){
+
+            ostringstream descricao;
+            descricao << "Venda #" << venda.getId() <<
+                " R$ " << fixed << setprecision(2) <<
+                venda.getTotal(); 
+
+            campoDistribuir -> addItem(descricao.str());
+            idDistribuirVendas.push_back(venda.getId());   
+           }
+
+    }
+
+    vector<int> idEntregadores;
+
+    for(const Cliente& cliente: clientes){
+    
+        if(cliente.getFuncao() == "entregador"){
+           campoEntregador -> addItem(cliente.getNome()); 
+           idEntregadores.push_back(cliente.getId()); 
+        }
+
+    }
+
+    addWidget(make_unique<Wt::WBreak>());
+
+    auto botaoDistribuir = addWidget(
+        make_unique<Wt::WPushButton>("Distribuir entrega")
+    );
+
+    addWidget(make_unique<Wt::WBreak>());
+
     auto mensagem = addWidget(make_unique<Wt::WText>(""));
 
     auto areaTabela = addWidget(
@@ -171,6 +223,28 @@ VendaPage::VendaPage() {
             linha++;
         }
     };
+
+    botaoDistribuir -> clicked().connect([=](){
+
+        try{
+
+            int indiceVenda = campoDistribuir -> currentIndex();
+            int indiceEntregador = campoEntregador -> currentIndex();
+
+            if(indiceVenda < 0 || indiceEntregador < 0){
+                throw invalid_argument("Selecione uma venda e um entregador!");
+            }
+
+            int idVenda = idDistribuirVendas.at(indiceVenda);
+            int idEntregador = idEntregadores.at(indiceEntregador);
+
+            ServiceVenda::venda_distribuir(idVenda, idEntregador);
+            mensagem -> setText("Entrega distribuida com sucesso!");
+        }catch(const exception& e){
+            mensagem -> setText(string("Erro: ") + e.what());
+        }
+
+    });
 
      botaoCadastrar->clicked().connect([=]() {
 

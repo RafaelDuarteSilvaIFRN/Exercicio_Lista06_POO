@@ -5,6 +5,7 @@
 #include <Wt/WLineEdit.h>
 #include <Wt/WPushButton.h>
 #include <Wt/WBreak.h>
+#include <Wt/WComboBox.h>
 #include <Wt/WPasswordEdit.h>
 
 #include "../../../service/ServiceCliente/serviceCliente.hpp"
@@ -38,7 +39,18 @@ CadastroPage::CadastroPage(){
     addWidget(std::make_unique<Wt::WBreak>());
     addWidget(std::make_unique<Wt::WBreak>());
     
+
+    addWidget(std::make_unique<Wt::WLabel>("Função:"));
+    auto campoFuncao = addWidget(std::make_unique<Wt::WComboBox>());
+
+    campoFuncao -> addItem("Cliente");
+    campoFuncao -> addItem("Entregador");
+
+    addWidget(std::make_unique<Wt::WBreak>());
+    addWidget(std::make_unique<Wt::WBreak>());
+
     auto botaoCadastro = addWidget(
+
         std::make_unique<Wt::WPushButton>("Cadastrar")
     );
     
@@ -58,10 +70,21 @@ CadastroPage::CadastroPage(){
 
         int id = ServiceCliente::cliente_id();
 
+        int escolha = campoFuncao -> currentIndex();
+        string funcao = "";
+
+        if(escolha == 0){
+            funcao = "cliente";
+        } else if(escolha == 1){
+            funcao = "entregador";
+        } else{
+            throw invalid_argument("Selecione uma função!");
+        }
+
         ServiceCliente::cliente_inserir(
         id, nomeCliente, 
         emailCliente, telefoneCliente, 
-        senhaCliente, "cliente");
+        senhaCliente, funcao);
 
         nome -> setText("");
         email -> setText("");

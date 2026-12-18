@@ -2,7 +2,7 @@
 #include <nlohmann/json.hpp>
 #include <vector>
 #include <fstream>
-#include "ProdutoDAO.hpp"
+#include "produtoDAO.hpp"
 
 using json = nlohmann::json;
 using namespace std;

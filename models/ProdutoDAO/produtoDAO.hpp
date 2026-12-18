@@ -2,7 +2,7 @@
 #define PRODUTODAO_HPP
 
 #include <vector>
-#include "../produto/produto.hpp"
+#include "../Produto/produto.hpp"
 #include "../DAO/DAO.hpp"
 
 class ProdutoDAO : public DAO<Produto>{

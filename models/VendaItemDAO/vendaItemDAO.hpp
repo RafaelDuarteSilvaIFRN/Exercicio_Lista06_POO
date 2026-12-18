@@ -2,7 +2,7 @@
 #define VENDAITEMDAO_HPP
 
 #include <vector>
-#include "../VendaItem/VendaItem.hpp"
+#include "../VendaItem/vendaItem.hpp"
 #include "../DAO/DAO.hpp"
 
 class VendaItemDAO : public DAO<VendaItem>{

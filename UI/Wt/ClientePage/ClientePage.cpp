@@ -77,6 +77,20 @@ ClientePage::ClientePage() {
     );
 
     addWidget(make_unique<Wt::WBreak>());
+   
+    auto campoFiltro = addWidget(
+        make_unique<Wt::WComboBox>()
+    );
+
+    campoFiltro -> addItem("Todos");
+    campoFiltro -> addItem("Clientes");
+    campoFiltro -> addItem("Entregadores");
+
+    auto botaoFiltrar = addWidget(
+        make_unique<Wt::WPushButton>("Filtrar")
+    );
+
+    addWidget(make_unique<Wt::WBreak>());
     addWidget(make_unique<Wt::WBreak>());
 
     auto mensagem = addWidget(make_unique<Wt::WText>(""));
@@ -88,7 +102,7 @@ ClientePage::ClientePage() {
     addWidget(make_unique<Wt::WBreak>());
     addWidget(make_unique<Wt::WBreak>());
     
-    auto atualizarTabela = [areaTabela]() {
+    auto atualizarTabela = [areaTabela, campoFiltro]() {
 
         areaTabela->clear();
 
@@ -117,9 +131,23 @@ ClientePage::ClientePage() {
             make_unique<Wt::WText>("Telefone")
         );
 
+        tabela->elementAt(0, 4)->addWidget(
+            make_unique<Wt::WText>("Função")
+        );
+
         int linha = 1;
 
         for (const auto& cliente : clientes) {
+
+            int filtro = campoFiltro -> currentIndex();
+
+            bool mostrar = filtro == 0 || 
+            (filtro == 1 && cliente.getFuncao() == "cliente") ||
+            (filtro == 2 && cliente.getFuncao() == "entregador");
+            
+            if(!mostrar){
+                continue;
+            }
 
             tabela->elementAt(linha, 0)->addWidget(
                 make_unique<Wt::WText>(to_string(cliente.getId()))
@@ -136,10 +164,18 @@ ClientePage::ClientePage() {
             tabela->elementAt(linha, 3)->addWidget(
                 make_unique<Wt::WText>(cliente.getFone())
             );
+            
+            tabela->elementAt(linha, 4)->addWidget(
+                make_unique<Wt::WText>(cliente.getFuncao())
+            );
 
             linha++;
         }
     };
+
+    botaoFiltrar -> clicked().connect([=](){
+        atualizarTabela();
+    });
 
     botaoCadastrar->clicked().connect([=]() {
 
@@ -242,6 +278,8 @@ botaoExcluir -> clicked().connect([=](){
 
 
 });
+
+addWidget(make_unique<Wt::WBreak>());
     
     try{
         atualizarTabela();

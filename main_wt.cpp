@@ -20,6 +20,7 @@
 #include "UI/Wt/MinhasComprasPage/MinhasComprasPage.hpp" 
 #include "UI/Wt/CarrinhoPage/CarrinhoPage.hpp"
 #include "service/ServiceCliente/serviceCliente.hpp"
+#include "UI/Wt/EntregadorPage/EntregadorPage.hpp"
 
 using namespace std;
 
@@ -150,9 +151,19 @@ public:
 
                     } else if(funcaoUsuario == "entregador"){
                         
-                        conteudo -> addWidget(
-                            make_unique<Wt::WText>("<h2>bem vindo entregador</h2>")
-                        );
+                        telaBotoes -> clear();
+                        telaBotoes -> show();
+
+                        telaBotoes -> addWidget(
+                            make_unique<Wt::WText>("<h2>Painel do Entregador</h2>"));
+                        
+                        auto botaoPerfil = telaBotoes -> addWidget(
+                            make_unique<Wt::WPushButton>("Meus dados"));
+
+                       botaoPerfil -> clicked().connect([conteudo, id = this -> idCliente](){
+                            conteudo -> clear();
+                            conteudo -> addWidget(make_unique<EntregadorPage>(id));
+                        });
                         
                     } else if(funcaoUsuario == "cliente"){
                        
@@ -176,7 +187,7 @@ public:
                       );
 
                       auto botaoPerfil = telaBotoes -> addWidget(
-                        make_unique<Wt::WPushButton>("Perfil")
+                        make_unique<Wt::WPushButton>("Meus Dados")
                       );
 
                       botaoProdutos -> clicked().connect([conteudo, id = this -> idCliente](){

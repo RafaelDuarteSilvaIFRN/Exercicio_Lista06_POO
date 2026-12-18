@@ -30,6 +30,7 @@ add_executable(ComercioWeb
     UI/Wt/LoginPage/LoginPage.cpp 
     UI/Wt/MinhasComprasPage/MinhasComprasPage.cpp 
     UI/Wt/CarrinhoPage/CarrinhoPage.cpp
+    UI/Wt/EntregadorPage/EntregadorPage.cpp
     ${MODEL_SOURCES}
     ${SERVICE_SOURCES}
 )

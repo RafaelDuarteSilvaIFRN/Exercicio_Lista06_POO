@@ -1,5 +1,5 @@
 #include <stdexcept>
-#include "VendaItem.hpp"
+#include "vendaItem.hpp"
 
 VendaItem::VendaItem(int id, int q, double p){
     setId(id);

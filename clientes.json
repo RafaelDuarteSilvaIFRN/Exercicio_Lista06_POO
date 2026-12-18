@@ -8,19 +8,35 @@
         "senha": "admin"
     },
     {
-        "email": "rafa@gmail.com",
-        "fone": "1234",
+        "email": "c1",
+        "fone": "1",
         "funcao": "cliente",
         "id": 2,
-        "nome": "rafa",
+        "nome": "cliente 1",
+        "senha": "1"
+    },
+    {
+        "email": "c2",
+        "fone": "2",
+        "funcao": "cliente",
+        "id": 3,
+        "nome": "cliente 2",
+        "senha": "2"
+    },
+    {
+        "email": "entregador",
+        "fone": "2",
+        "funcao": "entregador",
+        "id": 4,
+        "nome": "entregador",
         "senha": "123"
     },
     {
-        "email": "rafita@gmail.com",
-        "fone": "123",
-        "funcao": "cliente",
-        "id": 3,
-        "nome": "rafita",
+        "email": "en2",
+        "fone": "1",
+        "funcao": "entregador",
+        "id": 5,
+        "nome": "entregador 2",
         "senha": "123"
     }
 ]

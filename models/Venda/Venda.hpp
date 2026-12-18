@@ -17,6 +17,8 @@ class Venda{
         double total;
         chrono::system_clock::time_point data = chrono::system_clock::now();
         int id_cliente;
+        int id_entregador = 0;
+        bool entregue = false;
 
     public:
 
@@ -32,6 +34,12 @@ class Venda{
 
         void setIdCliente(int id_cliente);
         int getIdCliente() const;
+
+        void setIdEntregador(int id);
+        int getIdEntregador() const;
+
+        void setEntregue(bool entregue);
+        bool getEntregue() const;
 
         chrono::system_clock::time_point getData() const;
 

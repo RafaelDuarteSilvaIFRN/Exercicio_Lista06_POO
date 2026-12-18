@@ -112,8 +112,19 @@ void MinhasComprasPage::atualizarTabela() {
             tabela -> elementAt(linha, 2) -> addWidget(
             make_unique<Wt::WText>("R$ " + total.str()));
 
+
+            string status;
+            
+            if(venda.getEntregue()){
+                status = "Entregue";
+            } else if(venda.getIdEntregador() > 0){
+               status = "Entregador atribuido"; 
+            } else{
+                status = "Aguardando distribuição";
+            }
+
             tabela -> elementAt(linha, 3) -> addWidget(
-            make_unique<Wt::WText>("Finalizado"));
+            make_unique<Wt::WText>(status));
             
             auto botaoDetalhes = tabela -> elementAt(linha, 4) -> addWidget(
             make_unique<Wt::WPushButton>("Detalhes da compra"));
